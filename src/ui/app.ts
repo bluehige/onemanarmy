@@ -52,6 +52,7 @@ export class IlinVnApp {
   private currentBasicDirection: Direction = 'front'
   private lastPlayedFxBeatId = ''
   private dismissed360IntroScenes = new Set<string>()
+  private dockHidden = false
   private viewSaveTimer = 0
   private currentYaw = 0
 
@@ -130,9 +131,10 @@ export class IlinVnApp {
           </div>
 
           <div class="vn-toast" hidden></div>
+
+          <section class="vn-dock" aria-live="polite"></section>
         </main>
 
-        <section class="vn-dock" aria-live="polite"></section>
         <div class="vn-modal-root" hidden></div>
       </div>
     `
@@ -288,10 +290,15 @@ export class IlinVnApp {
         this.activeObservation = undefined
         this.lastPlayedFxBeatId = ''
         this.currentPanoramaId = ''
+        this.dockHidden = false
         this.dismissed360IntroScenes.clear()
         this.save = startEpisode(this.catalog.episode, this.save)
         this.persistSave()
         await this.render()
+        break
+      case 'toggle-dock-hidden':
+        this.dockHidden = !this.dockHidden
+        this.renderDock()
         break
       case 'start-360-look':
         this.dismissed360IntroScenes.add(this.save.sceneId)
@@ -318,6 +325,7 @@ export class IlinVnApp {
         break
       case 'next-beat':
         this.activeObservation = undefined
+        this.dockHidden = false
         this.save = advanceBeat(this.catalog.episode, this.save)
         this.persistSave()
         await this.render()
@@ -325,12 +333,14 @@ export class IlinVnApp {
       case 'choose-option':
         if (!data.beatId || !data.optionId) return
         this.activeObservation = undefined
+        this.dockHidden = false
         this.save = chooseOption(this.catalog.episode, this.save, data.beatId, data.optionId)
         this.persistSave()
         await this.render()
         break
       case 'complete-interaction':
         if (!data.beatId) return
+        this.dockHidden = false
         this.save = completeInteraction(this.catalog.episode, this.save, data.beatId)
         this.persistSave()
         await this.render()
@@ -550,18 +560,20 @@ export class IlinVnApp {
     if (this.save.phase === 'title') {
       const hasSaved = this.save.logs.length > 0 && !this.save.completedOnce
       this.storyDockEl.innerHTML = `
-        <div class="vn-title-card">
-          <div class="vn-title-eyebrow">무협 360도 하이브리드 비주얼 노블</div>
-          <h1 class="vn-title-main">일인합격진</h1>
-          <p class="vn-title-sub">제1화 · 네 자루의 진</p>
-          <p class="vn-title-desc">단전이 닫힌 사내가 죽은 이들의 검 백여덟 자루를 수레에 싣고 천목산을 내려왔다. 사방을 에워싸는 진사의 시선으로 첫 싸움을 마주하시오.</p>
-          <div class="vn-title-actions">
-            ${
-              hasSaved
-                ? `<button type="button" class="vn-btn vn-btn--primary" data-action="resume-game">이어하기</button>
-                   <button type="button" class="vn-btn" data-action="start-new">처음부터 다시</button>`
-                : `<button type="button" class="vn-btn vn-btn--primary" data-action="start-new">제1화 시작</button>`
-            }
+        <div class="vn-textbox">
+          <div class="vn-textbox-body vn-title-card">
+            <div class="vn-title-eyebrow">무협 360도 하이브리드 비주얼 노블</div>
+            <h1 class="vn-title-main">일인합격진</h1>
+            <p class="vn-title-sub">제1화 · 네 자루의 진</p>
+            <p class="vn-title-desc">단전이 닫힌 사내가 죽은 이들의 검 백여덟 자루를 수레에 싣고 천목산을 내려왔다. 사방을 에워싸는 진사의 시선으로 첫 싸움을 마주하시오.</p>
+            <div class="vn-title-actions">
+              ${
+                hasSaved
+                  ? `<button type="button" class="vn-btn vn-btn--primary" data-action="resume-game">이어하기</button>
+                     <button type="button" class="vn-btn" data-action="start-new">처음부터 다시</button>`
+                  : `<button type="button" class="vn-btn vn-btn--primary" data-action="start-new">제1화 시작</button>`
+              }
+            </div>
           </div>
         </div>
       `
@@ -574,60 +586,29 @@ export class IlinVnApp {
       const totalObs = this.catalog.episode.hotspots.length
       const swordCount = this.save.unlockedSwords.length
       this.storyDockEl.innerHTML = `
-        <div class="vn-epilogue-card">
-          <div class="vn-epilogue-head">
-            <span class="vn-tag">제1화 완결</span>
-            <span class="vn-stat">진사의 기록 ${foundCount}/${totalObs} · 명부 해금 ${swordCount}/4</span>
-          </div>
-          <h2 class="vn-epilogue-title">${epilogue.title}</h2>
-          <p class="vn-epilogue-summary">${epilogue.summary}</p>
-          <ul class="vn-epilogue-lines">
-            ${epilogue.lines.map((line) => `<li>${line}</li>`).join('')}
-          </ul>
-          <p class="vn-epilogue-hook">${epilogue.nextEpisodeHook}</p>
-          <div class="vn-title-actions">
-            <button type="button" class="vn-btn vn-btn--primary" data-action="enter-review-360">360도 장면 다시 둘러보기</button>
-            <button type="button" class="vn-btn" data-action="open-ledger">백팔검 명부 보기</button>
-            <button type="button" class="vn-btn" data-action="start-new">처음부터 다시</button>
-          </div>
-        </div>
-      `
-      return
-    }
-
-    if (this.save.phase === 'review360') {
-      const panScenes = this.catalog.episode.scenes.filter((s) => s.mode === '360')
-      const obsBanner = this.activeObservation
-        ? `<div class="vn-obs-banner">
-             <div class="vn-obs-head">
-               <strong>${this.activeObservation.label}</strong>
-               <button type="button" class="vn-inline-btn" data-action="dismiss-obs">닫기</button>
-             </div>
-             <p>${this.activeObservation.observationText}</p>
-           </div>`
-        : ''
-      this.storyDockEl.innerHTML = `
-        ${obsBanner}
-        <div class="vn-review-bar">
-          <div class="vn-review-tabs">
-            ${panScenes
-              .map(
-                (s) =>
-                  `<button type="button" class="vn-chip-btn${s.id === this.save.sceneId ? ' is-active' : ''}" data-action="select-review-scene" data-scene-id="${s.id}">${s.title}</button>`,
-              )
-              .join('')}
-          </div>
-          <div class="vn-review-tools">
-            <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '기본 보기' : '360도 보기'}</button>
-            <button type="button" class="vn-btn vn-btn--primary" data-action="return-epilogue">완결 화면으로</button>
+        <div class="vn-textbox">
+          <div class="vn-textbox-body vn-epilogue-card">
+            <div class="vn-epilogue-head">
+              <span class="vn-tag">제1화 완결</span>
+              <span class="vn-stat">진사의 기록 ${foundCount}/${totalObs} · 명부 해금 ${swordCount}/4</span>
+            </div>
+            <h2 class="vn-epilogue-title">${epilogue.title}</h2>
+            <p class="vn-epilogue-summary">${epilogue.summary}</p>
+            <ul class="vn-epilogue-lines">
+              ${epilogue.lines.map((line) => `<li>${line}</li>`).join('')}
+            </ul>
+            <p class="vn-epilogue-hook">${epilogue.nextEpisodeHook}</p>
+            <div class="vn-title-actions">
+              <button type="button" class="vn-btn vn-btn--primary" data-action="enter-review-360">360도 장면 다시 둘러보기</button>
+              <button type="button" class="vn-btn" data-action="open-ledger">백팔검 명부 보기</button>
+              <button type="button" class="vn-btn" data-action="start-new">처음부터 다시</button>
+            </div>
           </div>
         </div>
       `
       return
     }
 
-    const scene = findScene(this.catalog.episode, this.save.sceneId)
-    const beat = findBeat(scene, this.save.beatId)
     const obsCard = this.activeObservation
       ? `<div class="vn-obs-banner">
            <div class="vn-obs-head">
@@ -638,18 +619,60 @@ export class IlinVnApp {
          </div>`
       : ''
 
+    if (this.save.phase === 'review360') {
+      const panScenes = this.catalog.episode.scenes.filter((s) => s.mode === '360')
+      this.storyDockEl.innerHTML = `
+        <div class="vn-textbox">
+          ${obsCard}
+          <div class="vn-textbox-body vn-textbox-body--compact">
+            <div class="vn-review-bar">
+              <div class="vn-review-tabs">
+                ${panScenes
+                  .map(
+                    (s) =>
+                      `<button type="button" class="vn-chip-btn${s.id === this.save.sceneId ? ' is-active' : ''}" data-action="select-review-scene" data-scene-id="${s.id}">${s.title}</button>`,
+                  )
+                  .join('')}
+              </div>
+              <div class="vn-review-tools">
+                <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '기본 보기' : '360도 보기'}</button>
+                <button type="button" class="vn-btn vn-btn--primary" data-action="return-epilogue">완결 화면으로</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `
+      return
+    }
+
+    const scene = findScene(this.catalog.episode, this.save.sceneId)
+    const beat = findBeat(scene, this.save.beatId)
+
+    if (this.dockHidden && (beat.type === 'narration' || beat.type === 'dialogue' || beat.type === 'explore360')) {
+      this.storyDockEl.innerHTML = `
+        <div class="vn-textbox vn-textbox--hidden">
+          ${obsCard}
+          <button type="button" class="vn-dock-restore" data-action="toggle-dock-hidden">대화창 보기</button>
+        </div>
+      `
+      return
+    }
+
     if (beat.type === 'choice' && beat.options) {
       this.storyDockEl.innerHTML = `
-        ${obsCard}
-        <div class="vn-dialogue-box">
-          <div class="vn-choice-prompt">${beat.prompt ?? ''}</div>
-          <div class="vn-choices">
-            ${beat.options
-              .map(
-                (opt) =>
-                  `<button type="button" class="vn-choice-btn" data-action="choose-option" data-beat-id="${beat.id}" data-option-id="${opt.id}">${opt.label}</button>`,
-              )
-              .join('')}
+        <div class="vn-textbox">
+          ${obsCard}
+          <div class="vn-speaker-plate">선택</div>
+          <div class="vn-textbox-body">
+            <div class="vn-choice-prompt">${beat.prompt ?? ''}</div>
+            <div class="vn-choices">
+              ${beat.options
+                .map(
+                  (opt) =>
+                    `<button type="button" class="vn-choice-btn" data-action="choose-option" data-beat-id="${beat.id}" data-option-id="${opt.id}">${opt.label}</button>`,
+                )
+                .join('')}
+            </div>
           </div>
         </div>
       `
@@ -659,16 +682,19 @@ export class IlinVnApp {
     if (beat.type === 'interaction') {
       const done = this.save.completedInteractions.includes(beat.id)
       this.storyDockEl.innerHTML = `
-        ${obsCard}
-        <div class="vn-dialogue-box">
-          <div class="vn-speaker">결단</div>
-          <p class="vn-text">${done ? beat.completionText : beat.prompt}</p>
-          <div class="vn-dock-footer">
-            ${
-              done
-                ? `<button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">다음</button>`
-                : `<button type="button" class="vn-btn vn-btn--blood" data-action="complete-interaction" data-beat-id="${beat.id}">${beat.actionLabel ?? '실행'}</button>`
-            }
+        <div class="vn-textbox">
+          ${obsCard}
+          <div class="vn-speaker-plate">결단</div>
+          <div class="vn-textbox-body">
+            <p class="vn-text">${done ? beat.completionText : beat.prompt}</p>
+            <div class="vn-textbox-footer">
+              <span></span>
+              ${
+                done
+                  ? `<button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">다음 ▼</button>`
+                  : `<button type="button" class="vn-btn vn-btn--blood" data-action="complete-interaction" data-beat-id="${beat.id}">${beat.actionLabel ?? '실행'}</button>`
+              }
+            </div>
           </div>
         </div>
       `
@@ -682,16 +708,18 @@ export class IlinVnApp {
         ? pano.hotspotIds.filter((id) => this.save.discoveredHotspots.includes(id)).length
         : 0
       this.storyDockEl.innerHTML = `
-        ${obsCard}
-        <div class="vn-dialogue-box">
-          <div class="vn-explore-head">
-            <span class="vn-speaker">진사의 눈</span>
-            <span class="vn-stat">살핀 단서 ${foundInScene}/${total}</span>
-          </div>
-          <p class="vn-text">${beat.guideText ?? ''}</p>
-          <div class="vn-dock-footer">
-            <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '4방향 기본 보기' : '360도 보기'}</button>
-            <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">살피기를 마치고 진행</button>
+        <div class="vn-textbox">
+          ${obsCard}
+          <div class="vn-speaker-plate">진사의 눈 <span class="vn-plate-stat">${foundInScene}/${total}</span></div>
+          <div class="vn-textbox-body">
+            <p class="vn-text">${beat.guideText ?? ''}</p>
+            <div class="vn-textbox-footer">
+              <div class="vn-textbox-tools">
+                <button type="button" class="vn-chip-btn" data-action="toggle-dock-hidden">창 숨기기</button>
+                <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '4방향 기본 보기' : '360도 보기'}</button>
+              </div>
+              <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">살피기를 마치고 진행 ▼</button>
+            </div>
           </div>
         </div>
       `
@@ -699,13 +727,18 @@ export class IlinVnApp {
     }
 
     this.storyDockEl.innerHTML = `
-      ${obsCard}
-      <div class="vn-dialogue-box">
-        ${beat.speaker ? `<div class="vn-speaker">${beat.speaker}</div>` : ''}
-        <p class="vn-text">${beat.text ?? ''}</p>
-        <div class="vn-dock-footer">
-          ${scene.mode === '360' ? `<button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '기본 보기' : '360도'}</button>` : '<span></span>'}
-          <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">다음</button>
+      <div class="vn-textbox">
+        ${obsCard}
+        ${beat.speaker ? `<div class="vn-speaker-plate">${beat.speaker}</div>` : ''}
+        <div class="vn-textbox-body vn-textbox-body--clickable" data-action="next-beat">
+          <p class="vn-text">${beat.text ?? ''}</p>
+          <div class="vn-textbox-footer">
+            <div class="vn-textbox-tools">
+              <button type="button" class="vn-chip-btn" data-action="toggle-dock-hidden">창 숨기기</button>
+              ${scene.mode === '360' ? `<button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '기본 보기' : '360도'}</button>` : ''}
+            </div>
+            <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">다음 ▼</button>
+          </div>
         </div>
       </div>
     `
