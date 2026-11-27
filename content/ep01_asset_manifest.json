@@ -1,0 +1,173 @@
+{
+  "episodeId": "EP01",
+  "assets": {
+    "ep01_cg_title": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_title_rain_cart.jpg",
+      "final": "assets/ep01/final/cg/cg_title_rain_cart.jpg"
+    },
+    "ep01_cg_s01_descent": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s01_descent.jpg",
+      "final": "assets/ep01/final/cg/cg_s01_descent.jpg"
+    },
+    "ep01_cg_s01_lever": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s01_lever.jpg",
+      "final": "assets/ep01/final/cg/cg_s01_lever.jpg"
+    },
+    "ep01_cg_s03_first_blade": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s03_first_blade.jpg",
+      "final": "assets/ep01/final/cg/cg_s03_first_blade.jpg"
+    },
+    "ep01_cg_s03_deflect": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s03_deflect.jpg",
+      "final": "assets/ep01/final/cg/cg_s03_deflect.jpg"
+    },
+    "ep01_cg_s05_split_form": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s05_split_form.jpg",
+      "final": "assets/ep01/final/cg/cg_s05_split_form.jpg"
+    },
+    "ep01_cg_s05_three_stars": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s05_three_stars.jpg",
+      "final": "assets/ep01/final/cg/cg_s05_three_stars.jpg"
+    },
+    "ep01_cg_s05_burn_letter": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s05_burn_letter.jpg",
+      "final": "assets/ep01/final/cg/cg_s05_burn_letter.jpg"
+    },
+    "ep01_cg_s06_epilogue_hook": {
+      "kind": "cg",
+      "width": 1920,
+      "height": 1080,
+      "placeholder": "assets/ep01/placeholder/cg/cg_s06_epilogue_hook.jpg",
+      "final": "assets/ep01/final/cg/cg_s06_epilogue_hook.jpg"
+    },
+    "ep01_pano_01": {
+      "kind": "panorama",
+      "width": 4096,
+      "height": 2048,
+      "placeholder": "assets/ep01/placeholder/pano/pano_01.jpg",
+      "final": "assets/ep01/final/pano/pano_01.jpg"
+    },
+    "ep01_pano_01_front": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_01_front.jpg",
+      "final": "assets/ep01/final/basic/pano_01_front.jpg"
+    },
+    "ep01_pano_01_right": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_01_right.jpg",
+      "final": "assets/ep01/final/basic/pano_01_right.jpg"
+    },
+    "ep01_pano_01_back": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_01_back.jpg",
+      "final": "assets/ep01/final/basic/pano_01_back.jpg"
+    },
+    "ep01_pano_01_left": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_01_left.jpg",
+      "final": "assets/ep01/final/basic/pano_01_left.jpg"
+    },
+    "ep01_pano_02": {
+      "kind": "panorama",
+      "width": 4096,
+      "height": 2048,
+      "placeholder": "assets/ep01/placeholder/pano/pano_02.jpg",
+      "final": "assets/ep01/final/pano/pano_02.jpg"
+    },
+    "ep01_pano_02_front": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_02_front.jpg",
+      "final": "assets/ep01/final/basic/pano_02_front.jpg"
+    },
+    "ep01_pano_02_right": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_02_right.jpg",
+      "final": "assets/ep01/final/basic/pano_02_right.jpg"
+    },
+    "ep01_pano_02_back": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_02_back.jpg",
+      "final": "assets/ep01/final/basic/pano_02_back.jpg"
+    },
+    "ep01_pano_02_left": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_02_left.jpg",
+      "final": "assets/ep01/final/basic/pano_02_left.jpg"
+    },
+    "ep01_pano_03": {
+      "kind": "panorama",
+      "width": 4096,
+      "height": 2048,
+      "placeholder": "assets/ep01/placeholder/pano/pano_03.jpg",
+      "final": "assets/ep01/final/pano/pano_03.jpg"
+    },
+    "ep01_pano_03_front": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_03_front.jpg",
+      "final": "assets/ep01/final/basic/pano_03_front.jpg"
+    },
+    "ep01_pano_03_right": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_03_right.jpg",
+      "final": "assets/ep01/final/basic/pano_03_right.jpg"
+    },
+    "ep01_pano_03_back": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_03_back.jpg",
+      "final": "assets/ep01/final/basic/pano_03_back.jpg"
+    },
+    "ep01_pano_03_left": {
+      "kind": "basic",
+      "width": 1280,
+      "height": 960,
+      "placeholder": "assets/ep01/placeholder/basic/pano_03_left.jpg",
+      "final": "assets/ep01/final/basic/pano_03_left.jpg"
+    }
+  }
+}

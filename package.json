@@ -1,0 +1,21 @@
+{
+  "name": "ilin-360-vn",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "build": "vite build",
+    "gen:placeholders": "node scripts/generate-placeholders.mjs",
+    "validate:ep01": "node scripts/validate-ep01.mjs",
+    "validate:ep01:release": "node scripts/validate-ep01.mjs --release"
+  },
+  "devDependencies": {
+    "pannellum": "2.5.7",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

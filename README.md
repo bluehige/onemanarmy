@@ -1,153 +1,53 @@
-# 일인합격진: 검관을 끄는 남자
+# 일인합격진 (一人合擊陣) 360° 하이브리드 비주얼 노블
 
-하단전이 파괴되어 일반 내공을 사용할 수 없지만, 비정상적으로 발달한 상단전의 의념으로 108자루의 검을 운용하는 해결사 **이연**의 하드보일드 무협 다회차 비주얼 노블이다.
+무협 장편 소설 **「일인합격진」** 원작 기반의 **2D 수묵 그래픽 노블 × 360° 파노라마 하이브리드 웹 비주얼 노블** 전용 작업실입니다.
 
-> 이연은 검객 한 명이 아니다. 혼자 이동하는 하나의 군진이다.
+평상시 인물 서사와 대화(약 75~80%)는 고밀도 2D 수묵 그래픽 노블로 빠른 호흡을 유지하고, **'진사(陣師)의 눈'**이 작동하는 결정적 순간—사방위 포위 파악, 합격진 전개 정지 화면, 전장 직후 여운(약 20~25%)—에만 **360° 인터랙티브 파노라마**와 수묵 검진 임팩트 오버레이를 투입해 원작 특유의 입체적 공간감과 비장미를 극대화합니다.
 
-## 최종 장르
+- **웹 플레이 (GitHub Pages)**: https://bluehige.github.io/onemanarmy/
+- **로컬 실행**: `npm ci && npm run dev` (또는 Windows에서 `EP01_플레이.cmd` 실행)
+- **릴리스 검증**: `npm run validate:ep01:release && npm run typecheck && npm test && npm run build`
 
-**하드보일드 무협 다회차 비주얼 노블**
+---
 
-108검은 플레이어가 직접 전투하거나 검대를 배치하기 위한 전술 시스템이 아니다. 대화와 선택으로 결정된 이연의 판단을 협곡·도시 규모로 확대해 보여 주는 **시네마틱 서사 언어**다.
+## 1. 참조 정본 및 기술 기반 경로
 
-```text
-비주얼 노블 서사와 선택      75~80%
-비실패형 감정 인터랙션       10~15%
-108검 시네마틱과 결과 연출   10~15%
-수동 전투·전술 게임          0%
-```
+| 구분 | 경로 | 역할 |
+|---|---|---|
+| **원작 소설 정본 (SSOT, 읽기 전용)** | [`소설쓰기/일인합격진/01_프로젝트/캐논_레저.md`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%86%8C%EC%84%A4%EC%93%B0%EA%B8%B0/%EC%9D%BC%EC%9D%B8%ED%95%A9%EA%B2%A9%EC%A7%84/01_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/%EC%BA%90%EB%85%BC_%EB%A0%88%EC%A0%80.md) | 세계관·진법·인물·문체·금칙어(한자 금지 U16 등) 최상위 정본 |
+| **원작 검 명부 (SSOT, 읽기 전용)** | [`소설쓰기/일인합격진/02_세계관/백팔검_명부.md`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%86%8C%EC%84%A4%EC%93%B0%EA%B8%B0/%EC%9D%BC%EC%9D%B8%ED%95%A9%EA%B2%A9%EC%A7%84/02_%EC%84%B8%EA%B3%84%EA%B4%80/%EB%B0%B1%ED%8C%94%EA%B2%80_%EB%AA%85%EB%B6%80.md) | `1-01` 이정, `1-02` 조묵, `2-01` 정한, `2-02` 서진, `3-01` 석산 정사 데이터 |
+| **원작 1부 완결 원고 (SSOT)** | [`소설쓰기/일인합격진/07_원고/아크01/001화_네_자루의_진.md`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%86%8C%EC%84%A4%EC%93%B0%EA%B8%B0/%EC%9D%BC%EC%9D%B8%ED%95%A9%EA%B2%A9%EC%A7%84/07_%EC%9B%90%EA%B3%A0/%EC%95%84%ED%81%AC01/001%ED%99%94_%EB%84%A4_%EC%9E%90%EB%A3%8C%EC%9D%98_%EC%A7%84.md) 외 `002~020화` | EP01~EP06 시나리오 각색 원전 |
+| **360° 뷰어·파노라마 파이프라인 기반** | [`360비주얼노블/src/viewer.ts`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%8A%B8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/360%EB%B9%84%EC%A3%BC%EC%96%BC%EB%85%B8%EB%B8%94/src/viewer.ts), [`scripts/panorama-patch.mjs`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%8A%B8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/360%EB%B9%84%EC%A3%BC%EC%96%BC%EB%85%B8%EB%B8%94/scripts/panorama-patch.mjs) | Pannellum 2.5.7 + 4방향 `BasicView` 폴백 + 구면 패치 도구 |
+| **코어 디렉터·음향·TTS 참고 구현** | [`사각의방_BLIND_ROOM_360/src/core/`](file:///C:/Users/LDK-6248/Desktop/AI%EA%B0%9C%EB%B0%9C/%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%8A%B8%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8/360%EB%B9%84%EC%A3%BC%EC%96%BC%EB%85%B8%EB%B8%94/%EC%82%AC%EA%B0%81%EC%9D%98%EB%B0%A9_BLIND_ROOM_360/src/core/) | `viewer.ts`, `audio.ts`(`-16 LUFS` Gemini TTS), `horror.ts` 패턴 이식 대상 |
+| **구 실패작 MVP 포스트모템 대상** | `https://github.com/bluehige/onemanarmy` (`main`, `codex/mvp-ch01-v1`, `codex/ch01-redesign-v2`) | 원작 괴리·Godot 패키징 마찰·E4 미실행 등 실패 원인 분석 대상 |
 
-최상위 장르 계약은 [`docs/foundation/VISUAL_NOVEL_CORE_CONTRACT.md`](docs/foundation/VISUAL_NOVEL_CORE_CONTRACT.md)를 따른다.
+---
 
-## 플레이 경험
-
-플레이어가 맡는 것은 검술이 아니라 이연의 세 가지 감각이다.
-
-1. **시선** — 무엇을 먼저 보고 어떤 의미를 읽는가
-2. **결단** — 계약·복수·수호·군림 중 무엇을 선택하는가
-3. **무게** — 결정을 내리기 전 머물고, 결정 뒤 남은 결과를 확인하는가
-
-기본 흐름:
+## 2. 전용 폴더 구조
 
 ```text
-대화와 장면 감상
-→ 짧은 관찰 또는 시선 선택
-→ 의미 있는 서사 선택
-→ 결의를 느끼는 비실패형 인터랙션
-→ 선택에 대응하는 108검 시네마틱
-→ 후일담과 다음 분기
+일인합격진_360_VN/
+├── README.md                                          # 프로젝트 개요 및 로드맵 (본 문서)
+├── 00_마스터_기획서/
+│   ├── 01_일인합격진_360VN_종합기획서.md              # 포스트모템 · 캐논 계약 · 2D+360° 설계 · 기술/아트 파이프라인 · 시즌1 로드맵
+│   └── 02_EP01_네_자루의_진_360연출_및_에셋설계서.md  # EP01 6막 씬 구성 · 360° 3장 방위/좌표 계약 · 에셋 발주 · JSON 스키마
+│
+├── [예정] 01_EP01_기획_및_대본/                       # EP01 확정 대본(한자 0% 한글 정본) 및 TTS 스크립트
+├── [예정] content/                                    # EP01.json 및 ep01_asset_manifest.json
+├── [예정] schemas/                                    # episode.schema.json, save.schema.json
+├── [예정] src/                                        # Vite + TypeScript + Pannellum 2.5.7 하이브리드 런타임
+├── [예정] public/                                     # 4096×2048 파노라마, 4방향 기본 보기, 2D 수묵 컷, 음원, vendor/pannellum
+├── [예정] scripts/                                    # panorama-patch.mjs, validate-ep01.mjs (--release 게이트)
+└── [예정] tests/                                      # 상태 전이·한자 린트·모바일 390×844 / 데스크톱 QA 테스트
 ```
 
-## 허용되는 인터랙션
+---
 
-인터랙션은 이연의 심정을 손으로 느끼게 하지만 미니게임이나 전투가 되지 않는다.
+## 3. 단계별 실행 로드맵
 
-- 장면 속 무엇을 먼저 보는지 선택
-- 쇠사슬을 누르고 있거나 짧게 당겨 결의를 체감
-- 검진 뒤 검을 회수하는 짧은 의식
-- 부상자, 열린 창문, 그을린 들보 같은 결과 확인
-- 되돌릴 수 없는 선택의 길게 누르기 확인
-
-모든 인터랙션은 실패·점수·정확도·타이밍 보너스가 없고, 재플레이에서는 자동 완료 또는 스킵할 수 있다.
-
-상세 규칙은 [`docs/design/INTERACTION_LANGUAGE.md`](docs/design/INTERACTION_LANGUAGE.md)를 따른다.
-
-## 핵심 기둥
-
-1. **비주얼 노블이 중심이다**  
-   대화, 인물 관계, 선택, 회차별 진실과 후일담이 플레이의 중심이다.
-
-2. **108검은 첫 장면부터 압도적이다**  
-   검은 `12검대 × 9검`의 질서로 움직이며, 선택의 결과를 시네마틱으로 확대한다.
-
-3. **이연은 플레이어 실수로 약해지지 않는다**  
-   긴장은 전투 숙련이 아니라 어떤 원칙과 대가를 선택하는지에서 발생한다.
-
-4. **하드보일드는 행동과 결과로 표현한다**  
-   개인 규칙, 거래, 빚, 책임, 폭력 뒤의 흔적을 보여 준다.
-
-5. **다회차마다 다른 완전한 승리를 제공한다**  
-   계약·복수·수호·군림·진상 루트는 각각 다른 검진과 다른 대가를 가진다.
-
-## 금지 요소
-
-- 실시간·턴제 전투
-- 검대 드래그 배치, 목표 슬롯, 전술 그리드
-- HP, MP, 대미지, 쿨다운, 콤보
-- QTE, 조준, 회피, 패링
-- 검대 강화·덱 구성·장비 파밍
-- 입력 실패로 이연이 무능해지는 장면
-- 서사 화면의 상시 전술 HUD
-
-## 엔진과 플랫폼
-
-- 엔진: **Godot Engine 4.6.3**
-- 플랫폼: Windows PC
-- 입력: 마우스·키보드, 출시 시 게임패드 대응
-- 기준 화면: 1920×1080, 최소 1280×720
-- 언어: 한국어 우선, 현지화 가능한 데이터 구조
-- 렌더링: 2D/2.5D 비주얼 노블 + 선택 뒤 재생되는 3D 또는 프리렌더 검진 시네마틱
-
-## 제작 우선순위
-
-```text
-비주얼 노블 핵심 계약 고정
-→ CH01 대본과 감정 인터랙션 검증
-→ 108검 시네마틱 가독성 검증
-→ 45~60분 MVP 챕터 완성
-→ 실제 사용자 테스트
-→ 전체 루트 확장
-```
-
-광범위한 전투 아키텍처는 제작하지 않는다.
-
-## CH01 기준 문서
-
-1. [`docs/production/MVP_CH01_INN_OF_NINE_SWORDS.md`](docs/production/MVP_CH01_INN_OF_NINE_SWORDS.md)
-2. [`docs/story/CH01_FULL_SCRIPT.md`](docs/story/CH01_FULL_SCRIPT.md)
-3. [`docs/story/CH01_CINEMATIC_STORYBOARD.md`](docs/story/CH01_CINEMATIC_STORYBOARD.md)
-4. [`docs/art/CH01_GRAPHIC_ASSET_REQUEST.md`](docs/art/CH01_GRAPHIC_ASSET_REQUEST.md)
-5. [`docs/design/INTERACTION_LANGUAGE.md`](docs/design/INTERACTION_LANGUAGE.md)
-
-## 공식 아트 스타일
-
-렌더링과 UI 시각 언어는 프롬프트 후보 4를 공식 기준으로 사용한다.
-
-- [`docs/art/06_CANONICAL_VISUAL_STYLE_PROMPT.md`](docs/art/06_CANONICAL_VISUAL_STYLE_PROMPT.md)
-- 따뜻한 골회색 종이 바탕
-- 강한 흑백 명암
-- 얼굴·손·검·검관의 날카로운 펜선
-- 옷자락·절벽·연기의 넓고 끊긴 마른 먹 붓질
-- 마른 혈색 3~5% 이하
-- 액션 RPG HUD가 아닌 비주얼 노블 편집 디자인
-
-## 저장소 구조
-
-```text
-.agents/skills/                     프로젝트 전용 Agent Skills
-.game-planner/config.json           GamePlanner 연결 설정
-.game-wiki/                         결정·상태·handoff
-assets/concept-art/                 생성 이미지와 검수 기록
-docs/
-├── foundation/                     장르·게임 계약과 프로토타입
-├── design/                         GDD, 루트, 검진 연출, 인터랙션 언어
-├── story/                          장면별 대본과 콘티
-├── art/                            공식 스타일과 그래픽 발주
-├── ui/                             비주얼 노블 UI/UX 계약
-├── technical/                      Godot 4.6.3 기술 계획
-└── production/                     MVP와 수직 슬라이스 실행 순서
-```
-
-## 프로젝트 전용 Skill
-
-- `onemanarmy-production-router`
-- `onemanarmy-foundation`
-- `onemanarmy-story-route-director`
-- `onemanarmy-interactive-vn-director`
-- `onemanarmy-formation-director`
-- `onemanarmy-ui-ux`
-- `onemanarmy-godot-director`
-
-## 현재 상태
-
-비주얼 노블 중심 재정규화는 완료됐다. 현재 런타임 코드는 없으며, 다음 개발 결과물은 CH01의 대화·선택·감정 인터랙션·검진 시네마틱을 연결한 플레이 가능한 비주얼 노블 MVP다.
+| 단계 | 목표 | 핵심 산출물 및 종료 기준 |
+|---|---|---|
+| **Step 1. 마스터 기획 확정 (현재 완료)** | 구 MVP 실패 원인 제거 및 2D+360° 하이브리드 설계 확정 | `01_일인합격진_360VN_종합기획서.md`, `02_EP01_네_자루의_진_360연출_및_에셋설계서.md` |
+| **Step 2. EP01 잠금 대본 & 스키마 구축** | 원작 `001화` 기반 EP01 대사·지문·선택지·검 명부 JSON 잠금 | `content/EP01.json`, `schemas/episode.schema.json`, 한자 혼입 0건 린트 통과 |
+| **Step 3. 웹 런타임 코어 & 플레이스홀더 완주** | `360비주얼노블` 엔진 이식 후 임시 에셋으로 EP01 처음~끝 플레이 | `src/core/` 구동, `BasicView` 폴백, 저장/복구, 과부하 1단계 FX 확인 |
+| **Step 4. 최종 수묵 아트·360°·TTS 마스터링 & E4 테스트** | `Dry Ink & Blood` 2D/360° 아트 + `gemini-3.8-flash-tts` 탑재 및 사람 플레이테스트 | `validate-ep01.mjs --release` PASS + `EP01_플레이.cmd` / 웹 배포 실기기 E4 완주 |

@@ -1,9 +1,7 @@
-.godot/
-.import/
-export/
-build/
+node_modules/
 dist/
-*.tmp
-*.bak
+assets/*/work/
+*.ppm
+*.log
 .DS_Store
 Thumbs.db

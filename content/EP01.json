@@ -1,0 +1,660 @@
+{
+  "episodeId": "EP01",
+  "title": "네 자루의 진",
+  "subtitle": "제1화 · 천목산 북록 안개 고갯길",
+  "canonSource": "001화_네_자루의_진",
+  "voiceEnabled": false,
+  "languagePolicy": {
+    "noHanja": true,
+    "pastTenseNarration": true,
+    "forbiddenTerms": ["천류합격진"]
+  },
+  "startSceneId": "S01",
+  "panoramas": [
+    {
+      "id": "PANO_01",
+      "title": "폐주막 앞 안개 고갯길 대치",
+      "assetId": "ep01_pano_01",
+      "basicViewAssetIds": {
+        "front": "ep01_pano_01_front",
+        "right": "ep01_pano_01_right",
+        "back": "ep01_pano_01_back",
+        "left": "ep01_pano_01_left"
+      },
+      "initialView": { "yaw": 0, "pitch": -4, "hfov": 84 },
+      "hotspotIds": ["O01", "O02", "O03", "O04"]
+    },
+    {
+      "id": "PANO_02",
+      "title": "빗속 사상검진 전개 정지 순간",
+      "assetId": "ep01_pano_02",
+      "basicViewAssetIds": {
+        "front": "ep01_pano_02_front",
+        "right": "ep01_pano_02_right",
+        "back": "ep01_pano_02_back",
+        "left": "ep01_pano_02_left"
+      },
+      "initialView": { "yaw": 0, "pitch": -2, "hfov": 88 },
+      "hotspotIds": ["O05", "O06", "O07", "O08"]
+    },
+    {
+      "id": "PANO_03",
+      "title": "백여덟 칸 검함과 고갯길 여운",
+      "assetId": "ep01_pano_03",
+      "basicViewAssetIds": {
+        "front": "ep01_pano_03_front",
+        "right": "ep01_pano_03_right",
+        "back": "ep01_pano_03_back",
+        "left": "ep01_pano_03_left"
+      },
+      "initialView": { "yaw": 0, "pitch": -8, "hfov": 84 },
+      "hotspotIds": ["O09", "O10", "O11"]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "O01",
+      "panoramaId": "PANO_01",
+      "yaw": -65,
+      "pitch": -6,
+      "basicDirection": "left",
+      "coordinateStatus": "verified",
+      "label": "벌어진 옷깃 안쪽",
+      "observationText": "마른 졸개의 검은 단타복 옷깃 안쪽에 일그러진 검은 별 자수가 젖어 있었다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O02",
+      "panoramaId": "PANO_01",
+      "yaw": 3,
+      "pitch": -4,
+      "basicDirection": "front",
+      "coordinateStatus": "verified",
+      "label": "조장의 앞섶",
+      "observationText": "조장의 앞섶 사이로 대나무 밀서 통과 검은 봉랍 인장이 비쳤다. 흑천문의 전령패였다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O03",
+      "panoramaId": "PANO_01",
+      "yaw": -12,
+      "pitch": -26,
+      "basicDirection": "front",
+      "coordinateStatus": "verified",
+      "label": "두 치 팬 바퀴 자국",
+      "observationText": "소금 수레 바퀴는 한 치도 안 들어갔으나, 삼백 근 목차가 지나온 자갈땅만 두 치씩 패여 있었다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O04",
+      "panoramaId": "PANO_01",
+      "yaw": 152,
+      "pitch": -4,
+      "basicDirection": "back",
+      "coordinateStatus": "verified",
+      "label": "바위 너머 스무 걸음",
+      "observationText": "노인이 손자의 눈을 손바닥으로 가린 채 큰 바위 너머로 뒷걸음질쳤다. 열 장 전장의 바깥이었다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O05",
+      "panoramaId": "PANO_02",
+      "yaw": 0,
+      "pitch": 2,
+      "basicDirection": "front",
+      "coordinateStatus": "verified",
+      "label": "남쪽 주작의 검",
+      "observationText": "장식 없는 묵철 코등이에 손때로 해진 청색 매듭이 달린 검이었다. 진의 한가운데 축을 세웠다.",
+      "swordCardId": "sword_1_01"
+    },
+    {
+      "id": "O06",
+      "panoramaId": "PANO_02",
+      "yaw": -78,
+      "pitch": 2,
+      "basicDirection": "left",
+      "coordinateStatus": "verified",
+      "label": "서쪽 백호의 검",
+      "observationText": "등날이 반 푼 두껍고 코등이 왼쪽에 깊은 도흔 하나가 패인 검이었다. 서쪽 막는 자리를 잡았다.",
+      "swordCardId": "sword_1_02"
+    },
+    {
+      "id": "O07",
+      "panoramaId": "PANO_02",
+      "yaw": 76,
+      "pitch": -1,
+      "basicDirection": "right",
+      "coordinateStatus": "verified",
+      "label": "동쪽 청룡의 검",
+      "observationText": "흰 무명실 손잡이에 수련으로 터진 손아귀 자국이 검붉게 배어 닳은 검이었다. 동쪽 치는 자리를 잡았다.",
+      "swordCardId": "sword_2_01"
+    },
+    {
+      "id": "O08",
+      "panoramaId": "PANO_02",
+      "yaw": 158,
+      "pitch": 1,
+      "basicDirection": "back",
+      "coordinateStatus": "verified",
+      "label": "북쪽 현무의 검",
+      "observationText": "입구 구리 테가 닳고 무게중심이 자루 쪽으로 낮게 잡힌 검이었다. 북쪽 퇴로를 끊었다.",
+      "swordCardId": "sword_2_02"
+    },
+    {
+      "id": "O09",
+      "panoramaId": "PANO_03",
+      "yaw": 3,
+      "pitch": -16,
+      "basicDirection": "front",
+      "coordinateStatus": "verified",
+      "label": "백여덟 칸 오동나무 검함",
+      "observationText": "가로 열여덟 칸, 세로 여섯 단. 돌아간 네 자루 아래로 뽑히지 않은 백네 자루가 빈칸 없이 잠들어 있었다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O10",
+      "panoramaId": "PANO_03",
+      "yaw": 62,
+      "pitch": -11,
+      "basicDirection": "right",
+      "coordinateStatus": "verified",
+      "label": "식은 밀서의 잿더미",
+      "observationText": "강남 각파 진법당 동향을 적은 얇은 종이가 검은 재로 식어 빗물에 흩어졌다.",
+      "swordCardId": null
+    },
+    {
+      "id": "O11",
+      "panoramaId": "PANO_03",
+      "yaw": 149,
+      "pitch": -2,
+      "basicDirection": "back",
+      "coordinateStatus": "verified",
+      "label": "내려가는 소금 수레",
+      "observationText": "조손의 수레 소리가 빗줄기와 안개 너머 아랫길로 멀어져 갔다. 끝내 구한 이의 이름을 알지 못했다.",
+      "swordCardId": null
+    }
+  ],
+  "swordCards": [
+    {
+      "id": "sword_1_01",
+      "slot": "1-01",
+      "direction": "남 · 주작",
+      "role": "진축 · 흔듦과 중심",
+      "appearance": "장식 없는 묵철 코등이, 손때로 닳아 해진 청색 매듭의 제식 장검",
+      "habit": "먼저 치고 나가는 법 없이 반 박자 먼저 멈춰 양옆 호흡과 간격을 맞춘 뒤 중심을 제압했다.",
+      "note": "첫째 칸에서 가장 먼저 깨어난 검. 조사의 진에 맞춰 한가운데 중심축을 세운다.",
+      "unlockSceneId": "S04"
+    },
+    {
+      "id": "sword_1_02",
+      "slot": "1-02",
+      "direction": "서 · 백호",
+      "role": "막는 검",
+      "appearance": "등날이 반 푼 두껍고 코등이 왼쪽에 깊은 도흔 하나가 패인 제식 장검",
+      "habit": "적의 칼날을 옆으로 흘리지 않고 두꺼운 등날 반 치 안쪽으로 딱 끊어 받아 내며 반 보 좁혀 섰다.",
+      "note": "양의분검에서 턱수염 졸개의 외날칼을 쳐 올려 빈틈을 열었다.",
+      "unlockSceneId": "S04"
+    },
+    {
+      "id": "sword_2_01",
+      "slot": "2-01",
+      "direction": "동 · 청룡",
+      "role": "치는 검",
+      "appearance": "흰 무명실 손잡이 위로 수련에 터진 손아귀 자국이 검붉게 배어 닳은 제식 장검",
+      "habit": "찌르기 직전 칼끝을 반 치 낮추었다가 상대 겨드랑이 아래 빈틈을 밑에서 위로 파고들었다.",
+      "note": "백호가 쳐 올린 순간 열린 겨드랑이 아래를 꿰뚫는 날카로운 끝검이다.",
+      "unlockSceneId": "S04"
+    },
+    {
+      "id": "sword_2_02",
+      "slot": "2-02",
+      "direction": "북 · 현무",
+      "role": "뒤를 끊는 검",
+      "appearance": "입구 구리 테가 닳고 검신 끝보다 자루 쪽으로 무게중심이 낮게 잡힌 제식 장검",
+      "habit": "깊게 쫓지 않고 언제나 적의 디딤발과 퇴로 길목에 비스듬히 날을 걸어 걸음을 끊었다.",
+      "note": "삼재추성 전, 마른 졸개의 발목을 먼저 끊어 전장의 발을 묶었다.",
+      "unlockSceneId": "S04"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "안개 낀 고갯길",
+      "location": "천목산 북록 고갯길",
+      "timeLabel": "저물녘 봄비",
+      "mode": "2d",
+      "nextSceneId": "S02",
+      "beats": [
+        {
+          "id": "B01_01",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_descent",
+          "text": "저물녘 봄비가 천목산 북록을 적셨다. 안개 낀 고갯길로 기름 먹인 회색 삼베 덮개의 쌍바퀴 목차가 내려왔다. 쇠테 바퀴가 구를 때마다 자갈 진창이 두 치씩 패었다."
+        },
+        {
+          "id": "B01_02",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_descent",
+          "text": "고삐를 어깨에 건 사내는 창백한 얼굴에 검은 머리를 단정히 묶었다. 허리춤은 비어 있었다. 병장기 하나 차지 않은 채 발바닥 전체로 젖은 자갈을 밟아 삼백 근 수레의 무게를 버텼다."
+        },
+        {
+          "id": "B01_03",
+          "type": "dialogue",
+          "speaker": "소금 행상 노인",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "비에 소금 가마니가 다 녹아내리겠구나! 얘야, 발에 힘 더 주고 밀어 보아라!"
+        },
+        {
+          "id": "B01_04",
+          "type": "dialogue",
+          "speaker": "열두 살 손자",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "할아버지, 고인 돌이 자꾸 진흙 속으로 미끄러집니다! 발뒤축이 안 버텨집니다!"
+        },
+        {
+          "id": "B01_05",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "폐주막 지붕이 보일 무렵 길이 막혔다. 구덩이에 빠진 수레 뒤에서 베옷 적신 늙은 행상과 열두 살 남짓한 손자가 어깨로 밀고 있었다. 사내는 납작한 돌로 제 목차 바퀴를 괴어 세운 뒤 다가갔다."
+        },
+        {
+          "id": "B01_06",
+          "type": "choice",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "prompt": "빗속에서 진창에 빠진 수레를 앞에 두고, 사내의 시선이 먼저 머무는 곳을 고른다.",
+          "options": [
+            {
+              "id": "OPT_S01_CART",
+              "label": "진창에 박힌 바퀴 축과 미끄러진 고인 돌을 살핀다",
+              "nextBeatId": "B01_07_CART"
+            },
+            {
+              "id": "OPT_S01_BOY",
+              "label": "수레 뒤를 미는 열두 살 손자의 마른 어깨를 살핀다",
+              "nextBeatId": "B01_07_BOY"
+            }
+          ]
+        },
+        {
+          "id": "B01_07_CART",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "사내의 눈이 진창 아래 바퀴 축의 기울기와 받침돌의 모서리를 쟀다. 부러진 떡갈나무 장대를 축 밑에 찔러 넣고 둥근 돌을 고여 지렛목을 잡았다.",
+          "nextBeatId": "B01_08"
+        },
+        {
+          "id": "B01_07_BOY",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "열두 살 소년의 마른 어깨에 사내의 시선이 반 박자 머물렀다 떨어졌다. 그는 부러진 떡갈나무 장대를 바퀴 축 밑에 찔러 넣고 둥근 돌을 고여 지렛목을 잡았다.",
+          "nextBeatId": "B01_08"
+        },
+        {
+          "id": "B01_08",
+          "type": "dialogue",
+          "speaker": "사내",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "바퀴 축은 아직 성하오. 내가 장대를 누를 때 왼쪽 밑에 납작한 돌을 밀어 넣으시오."
+        },
+        {
+          "id": "B01_09",
+          "type": "dialogue",
+          "speaker": "사내",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "손 빼라. 밀린다."
+        },
+        {
+          "id": "B01_10",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "소년이 바퀴살 밑에서 손을 빼자 사내가 팔뚝에 핏줄을 세우며 장대를 찍어 눌렀다. 축이 반 치 들리며 철퍽 소리와 함께 수레가 빠져나왔다."
+        },
+        {
+          "id": "B01_11",
+          "type": "dialogue",
+          "speaker": "소금 행상 노인",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "덕분에 살았소이다, 젊은 객! 저 앞 주막 처마 밑에서 탁배기라도 대접하리다. 동전 몇 푼이라도 받아 주시오."
+        },
+        {
+          "id": "B01_12",
+          "type": "dialogue",
+          "speaker": "사내",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "문 닫은 주막이오. 가는 길이 같았을 뿐이니 해 지기 전에 내려가시오."
+        },
+        {
+          "id": "B01_13",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s01_lever",
+          "text": "사내가 빗물에 손을 털려는 순간, 굳게 닫힌 폐주막 판자문 너머에서 거친 숨소리 셋과 쇠 기척이 새어 나왔다."
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "검은 별의 전령패",
+      "location": "폐주막 앞 자갈길",
+      "timeLabel": "대치 직전",
+      "mode": "360",
+      "panoramaId": "PANO_01",
+      "preserveViewFrom": null,
+      "requiredObservations": 0,
+      "nextSceneId": "S03",
+      "beats": [
+        {
+          "id": "B02_01",
+          "type": "narration",
+          "text": "판자문이 발길질에 쾅 젖혀지며 검은 단타복의 장정 셋이 길을 막았다. 가운데 얽은 뺨은 박도를, 양옆의 마른 자와 턱수염은 단도와 외날칼을 찼다."
+        },
+        {
+          "id": "B02_02",
+          "type": "dialogue",
+          "speaker": "얽은 뺨 조장",
+          "text": "어이, 거기 창백한 친구. 옆의 소금 수레 바퀴도 한 치를 안 들어갔는데, 네놈의 이 좁은 수레는 자갈땅을 두 치나 파 놓았구나. 삼베 밑에 뭘 실었느냐."
+        },
+        {
+          "id": "B02_03",
+          "type": "dialogue",
+          "speaker": "사내",
+          "text": "묵은 쇠붙이오. 팔 물건은 아니오. 비키시오."
+        },
+        {
+          "id": "B02_04",
+          "type": "narration",
+          "text": "턱수염 졸개가 노인의 어깨를 거칠게 밀어젖히며 동전주머니가 진창에 굴렀다. 사내는 사방 아홉 보 안쪽의 거리와 적의 품속, 뒤쪽 바위 너머를 한눈에 쟀다."
+        },
+        {
+          "id": "B02_05",
+          "type": "explore360",
+          "guideText": "화면을 돌려 주변을 살펴보시오. 옷깃 안쪽, 조장의 앞섶, 바퀴 자국, 그리고 뒤쪽 바위 너머에 단서가 있습니다. 확인하지 않아도 진행할 수 있습니다."
+        },
+        {
+          "id": "B02_06",
+          "type": "dialogue",
+          "speaker": "사내",
+          "text": "노인장. 아이 손을 잡고 저 뒤 바위 너머로 스무 걸음 물러서시오. 내가 부르기 전에는 고개 돌리지 마시오."
+        },
+        {
+          "id": "B02_07",
+          "type": "dialogue",
+          "speaker": "얽은 뺨 조장",
+          "text": "삼베 덮개부터 찢어 봐라. 쓸 만한 쇠면 노자로 챙기고, 셋 다 골짜기 아래로 밀어 넣어라."
+        },
+        {
+          "id": "B02_08",
+          "type": "dialogue",
+          "speaker": "사내",
+          "text": "손대면 죽소."
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "가벼운 한 자루",
+      "location": "폐주막 앞 삼 보 거리",
+      "timeLabel": "첫 검 부상",
+      "mode": "2d",
+      "nextSceneId": "S04",
+      "beats": [
+        {
+          "id": "B03_01",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s03_first_blade",
+          "text": "마른 졸개가 입술을 비틀며 단도를 내리꽂았다. 사내는 삼베 덮개의 첫째 매듭끈 위에 흰 오른손을 얹었다."
+        },
+        {
+          "id": "B03_02",
+          "type": "interaction",
+          "cgAssetId": "ep01_cg_s03_first_blade",
+          "interactionKind": "knot_pull",
+          "prompt": "첫째 매듭끈을 당겨 첫 칸의 검을 깨우시오.",
+          "actionLabel": "첫째 매듭끈 당기기",
+          "completionText": "매듭이 풀리자 맨 윗단 첫 칸에서 묵철 코등이에 해진 청색 매듭의 검이 소리 없이 떠올랐다."
+        },
+        {
+          "id": "B03_03",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s03_first_blade",
+          "text": "빗줄기를 가른 검끝이 단도를 비껴 마른 졸개의 손등을 스쳐 베었다. 피가 튀며 단도가 진창에 떨어졌다."
+        },
+        {
+          "id": "B03_04",
+          "type": "dialogue",
+          "speaker": "마른 졸개",
+          "cgAssetId": "ep01_cg_s03_first_blade",
+          "text": "으악! 카, 칼이 저 혼자 떴습니다! 사람 손도 안 탔는데 날아왔습니다!"
+        },
+        {
+          "id": "B03_05",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s03_deflect",
+          "text": "청색 매듭 검은 조장의 목줄기로 파고들었다. 조장이 두꺼운 박도를 뽑아 칼몸에 호신경을 감고 정면에서 후려쳤다. 챙—! 가벼운 쇠 울림과 함께 검이 힘없이 튕겨 나갔다."
+        },
+        {
+          "id": "B03_06",
+          "type": "dialogue",
+          "speaker": "얽은 뺨 조장",
+          "cgAssetId": "ep01_cg_s03_deflect",
+          "text": "겁먹지 마라, 이기어검 따위가 아니다! 부딪쳐 보니 칼에 내력이 한 푼어치도 안 실렸어! 단전이 죽은 반병신이 꾸민 눈속임이다!"
+        },
+        {
+          "id": "B03_07",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s03_deflect",
+          "text": "수레 두 걸음 뒤에 선 사내가 흔들리던 검을 눈높이에 세웠다."
+        },
+        {
+          "id": "B03_08",
+          "type": "dialogue",
+          "speaker": "사내",
+          "cgAssetId": "ep01_cg_s03_deflect",
+          "text": "한 자루로는 그렇소."
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "사상검진",
+      "location": "빗속 전장 열 장 안쪽",
+      "timeLabel": "네 자루 전개",
+      "mode": "360",
+      "panoramaId": "PANO_02",
+      "preserveViewFrom": "PANO_01",
+      "requiredObservations": 0,
+      "overloadLevel": 1,
+      "fxCue": "overload_01",
+      "nextSceneId": "S05",
+      "beats": [
+        {
+          "id": "B04_01",
+          "type": "narration",
+          "text": "둘째 매듭을 당기자 삼베 덮개가 흘러내렸다. 가로 열여덟 칸, 세로 여섯 단의 오동나무 격자 검함과 백여덟 자루의 낡은 장검이 빈칸 없이 드러났다."
+        },
+        {
+          "id": "B04_02",
+          "type": "narration",
+          "text": "미간 안쪽 상단전이 열리며 의념이 네 갈래로 갈라졌다. 윗단에서 세 자루가 더 솟아올라 동 청룡, 서 백호, 남 주작, 북 현무의 사방을 틀어막았다. 사상검진이었다."
+        },
+        {
+          "id": "B04_03",
+          "type": "explore360",
+          "guideText": "사방 360도를 둘러보시오. 동·서·남·북 허공에 뜬 네 자루를 누르면 백팔검 명부에 외형과 자리가 기록됩니다."
+        },
+        {
+          "id": "B04_04",
+          "type": "dialogue",
+          "speaker": "얽은 뺨 조장",
+          "text": "닥치고 등 맞대라! 네 자루로 늘어도 내력 없는 쇠붙이일 뿐이다!"
+        },
+        {
+          "id": "B04_05",
+          "type": "dialogue",
+          "speaker": "사내",
+          "text": "백여덟까지는 필요 없소. 셋을 가두는 데는, 네 자루면 족하오."
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "양의분검과 삼재추성",
+      "location": "폐주막 앞 전장",
+      "timeLabel": "사상 합타",
+      "mode": "2d",
+      "nextSceneId": "S06",
+      "beats": [
+        {
+          "id": "B05_01",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_split_form",
+          "fxCue": "yangui_slash",
+          "text": "졸개 둘이 좌우 다섯 보 안으로 파고들었다. 창백한 눈동자가 보폭과 칼 기울기를 셈했다. 네 갈래 의념이 둘씩 짝을 지었다. 사상검진의 첫 변화, 양의분검이었다."
+        },
+        {
+          "id": "B05_02",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_split_form",
+          "text": "현무의 낮은 중심 검이 디딤발 길목에 날을 걸어 왼쪽 졸개의 발목 힘줄을 끊었고, 주작의 청색 매듭 검이 반 박자 멈춰 간격을 맞춘 뒤 목줄기를 그어 넘겼다."
+        },
+        {
+          "id": "B05_03",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_split_form",
+          "text": "오른쪽에서는 백호의 도흔 검이 두꺼운 등날 반 치 안쪽으로 외날칼을 딱 끊어 받아 쳐 올렸고, 열린 겨드랑이 아래로 청룡의 검붉은 무명실 검이 반 치 낮췄다 파고들어 숨통을 끊었다."
+        },
+        {
+          "id": "B05_04",
+          "type": "dialogue",
+          "speaker": "얽은 뺨 조장",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "text": "비켜라! 난 북방 본산의 명을 받은 몸이다. 내 뒤를 캐면 구족이 남지 않아!"
+        },
+        {
+          "id": "B05_05",
+          "type": "dialogue",
+          "speaker": "사내",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "text": "흑천문의 별을 달고 내 앞을 지났으니, 돌아갈 길은 없다."
+        },
+        {
+          "id": "B05_06",
+          "type": "choice",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "prompt": "조장이 박도에 호신경을 감고 가슴을 가로막았다. 관자놀이가 바늘 끝처럼 조여들 때, 무엇부터 하나로 맞출 것인가.",
+          "options": [
+            {
+              "id": "OPT_S05_GAP",
+              "label": "호신경이 얇아질 박도 칼등의 한 틈을 먼저 잰다",
+              "nextBeatId": "B05_07_GAP"
+            },
+            {
+              "id": "OPT_S05_BREATH",
+              "label": "흩어진 네 자루의 의념을 한 호흡으로 먼저 모은다",
+              "nextBeatId": "B05_07_BREATH"
+            }
+          ]
+        },
+        {
+          "id": "B05_07_GAP",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "fxCue": "overload_01",
+          "text": "무거운 박도가 버틸 수 있는 각은 한 치뿐이었다. 관자놀이의 통증을 누르며 네 갈래 의념이 하나로 맞물렸다. 삼재추성이었다.",
+          "nextBeatId": "B05_08"
+        },
+        {
+          "id": "B05_07_BREATH",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "fxCue": "overload_01",
+          "text": "사내의 얕은 날숨 끝에 네 갈래 의념이 한 점으로 맞물렸다. 관자놀이가 바늘 끝처럼 조여드는 가운데 삼재추성이 섰다.",
+          "nextBeatId": "B05_08"
+        },
+        {
+          "id": "B05_08",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "fxCue": "samjae_strike",
+          "text": "청색 매듭 검이 수직으로 꽂혀 박도 칼등을 찍어 눌렀다. 카앙—! 팔꿈치가 꺾이며 오른쪽 가슴 앞 호신경이 얇아진 찰나, 나머지 세 자루가 한 점에 겹쳐 꽂히며 흉곽을 꿰뚫었다."
+        },
+        {
+          "id": "B05_09",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_three_stars",
+          "text": "박도를 놓친 조장이 진창에 무너졌다. 수레 뒤에 선 사내가 길게 날숨을 뱉자 조이던 관자놀이가 가라앉았다."
+        },
+        {
+          "id": "B05_10",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s05_burn_letter",
+          "text": "조장의 앞섶에서 꺼낸 검은 봉랍 대통에는 강남 각파 진법당의 동향 기록이 들어 있었다. 끝까지 읽은 사내는 부싯돌로 밀서를 태워 진흙에 묻었다."
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "백여덟 자루의 무게",
+      "location": "봄비 내리는 고갯길",
+      "timeLabel": "정리 후 여운",
+      "mode": "360",
+      "panoramaId": "PANO_03",
+      "preserveViewFrom": null,
+      "requiredObservations": 0,
+      "nextSceneId": null,
+      "beats": [
+        {
+          "id": "B06_01",
+          "type": "narration",
+          "text": "사내는 진창에 반쯤 묻힌 노인의 무명 동전주머니를 집어 흙을 털고 내밀었다. 고맙다며 존함을 묻는 노인에게 이름을 일러 주지 않고 관도로 내려보냈다."
+        },
+        {
+          "id": "B06_02",
+          "type": "dialogue",
+          "speaker": "열두 살 손자",
+          "text": "고맙습니다, 나리! 얼굴이 눈처럼 하얀데…… 어디 다치신 데는 없습니까?"
+        },
+        {
+          "id": "B06_03",
+          "type": "dialogue",
+          "speaker": "사내",
+          "text": "괜찮다. 어서 가거라."
+        },
+        {
+          "id": "B06_04",
+          "type": "interaction",
+          "interactionKind": "blade_recall",
+          "prompt": "마른 무명천으로 네 자루의 빗물을 닦아 백여덟 칸 검함에 거두시오.",
+          "actionLabel": "네 자루 검 수납하기",
+          "completionText": "도흔 검과 무명실 검, 구리 테 검이 제 칸에 들었고, 마지막으로 청색 매듭의 검이 맨 윗단 첫 칸에 소리 없이 꽂혔다."
+        },
+        {
+          "id": "B06_05",
+          "type": "explore360",
+          "guideText": "사방을 둘러보며 빗속에 남은 검함 백여덟 칸과 고갯길의 여운을 확인한 뒤 다음으로 넘어가시오."
+        },
+        {
+          "id": "B06_06",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s06_epilogue_hook",
+          "text": "노인에게 끝내 일러 주지 않은 사내의 이름은 이연이었다. 올해로 스물넷. 단전이 무너져 내공 한 줄기 품지 못하는 몸으로, 죽은 이들의 검 백여덟 자루를 수레에 싣고 오늘 처음 산을 내려온 천류문의 마지막 사람이었다."
+        },
+        {
+          "id": "B06_07",
+          "type": "narration",
+          "cgAssetId": "ep01_cg_s06_epilogue_hook",
+          "text": "기운 처마 끝에서 차가운 봄비가 똑, 똑 떨어졌다. 그 매듭과 칼자루들이 모두 살아 있는 사람의 손아귀에 쥐여 있던 마지막 겨울은, 열두 해 전이었다."
+        }
+      ]
+    }
+  ],
+  "epilogue": {
+    "title": "제1화 완결 — 네 자루의 진",
+    "summary": "천목산 북록 고갯길에서 첫 사상검진으로 흑천문 전령패 셋을 지운 이연은, 백여덟 자루의 검을 싣고 강남을 향한다.",
+    "lines": [
+      "운용 검 수: 네 자루 사상검진 (양의분검 · 삼재추성)",
+      "과부하 상태: 1단계 관자놀이 두통 — 날숨 제어로 무상 완승",
+      "확보 단서: 강남 각파 진법당 동향 밀서 확인 및 소각 완료"
+    ],
+    "nextEpisodeHook": "다음 화 예고 · 제2화 〈받아 적는 아이〉 — 열두 해 전 겨울, 백여덟 명이 서던 제운봉 대연무장으로 거슬러 올라간다."
+  }
+}
