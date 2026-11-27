@@ -89,7 +89,7 @@ export class IlinVnApp {
             <span class="vn-asset-badge" hidden>임시 시안</span>
           </div>
           <div class="vn-topbar-actions">
-            <button type="button" class="vn-chip-btn" data-action="open-ledger">백팔검 명부</button>
+            <button type="button" class="vn-chip-btn" data-action="open-ledger"><span class="vn-label-full">백팔검 명부</span><span class="vn-label-short">명부</span></button>
             <button type="button" class="vn-chip-btn" data-action="open-logs">기록</button>
             <button type="button" class="vn-chip-btn" data-action="open-settings">설정</button>
           </div>
@@ -435,7 +435,11 @@ export class IlinVnApp {
       return
     }
 
-    const view = this.save.viewByPanorama[panoramaId] ?? panoDef.initialView
+    const baseView = this.save.viewByPanorama[panoramaId] ?? panoDef.initialView
+    const view =
+      typeof window !== 'undefined' && window.innerWidth <= 640 && !this.save.viewByPanorama[panoramaId]
+        ? { ...baseView, hfov: Math.min(baseView.hfov, 78) }
+        : baseView
     this.currentPanoramaId = panoramaId
     try {
       await this.viewer!.load(panoramaId, {
@@ -716,9 +720,9 @@ export class IlinVnApp {
             <div class="vn-textbox-footer">
               <div class="vn-textbox-tools">
                 <button type="button" class="vn-chip-btn" data-action="toggle-dock-hidden">창 숨기기</button>
-                <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '4방향 기본 보기' : '360도 보기'}</button>
+                <button type="button" class="vn-chip-btn" data-action="toggle-view-mode">${this.prefs.viewMode === 'panorama' ? '기본 보기' : '360도 보기'}</button>
               </div>
-              <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat">살피기를 마치고 진행 ▼</button>
+              <button type="button" class="vn-btn vn-btn--primary" data-action="next-beat"><span class="vn-label-full">살피기를 마치고 진행 ▼</span><span class="vn-label-short">진행 ▼</span></button>
             </div>
           </div>
         </div>
